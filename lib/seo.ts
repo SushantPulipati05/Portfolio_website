@@ -27,14 +27,14 @@ export function pageMeta({
       title: fullTitle,
       description,
       locale: "en_IN",
-      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Sushant Pulipati, I learn by building things from scratch" }],
+      images: [{ url: "/opengraph-image.png?v=3", width: 1200, height: 630, alt: "Sushant Pulipati, I learn by building things from scratch" }],
     },
     twitter: {
       card: "summary_large_image",
       creator: "@sushantpulipat",
       title: fullTitle,
       description,
-      images: ["/twitter-image.png"],
+      images: ["/twitter-image.png?v=3"],
     },
   };
 }
