@@ -93,8 +93,14 @@ a:hover { opacity: 1; }
   position: sticky; top: 0; z-index: 20;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 8px 24px; padding: 18px 0; font-size: 14px;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+/* Full-width frosted strip behind the nav, fading out at the bottom, so it doesn't show as a box over the sky */
+.nav::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: -14px; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: linear-gradient(color-mix(in srgb, var(--bg) 82%, transparent) 60%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent);
+  pointer-events: none;
 }
 .logo {
   display: inline-flex; align-items: center;
@@ -452,3 +458,35 @@ a:hover { opacity: 1; }
   content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 12px; border-radius: 50%;
   background: var(--green); box-shadow: 0 0 10px var(--green); vertical-align: 6px;
 }
+
+/* Sky clock (bottom-right, drawn by Starfield): just the time */
+.sky-clock {
+  position: fixed; right: 22px; bottom: 18px; z-index: 5; pointer-events: none;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+}
+/* Caption that fades in when you hover the clock (mouse devices only) */
+.sky-caption {
+  font-family: var(--font-display), serif; font-style: italic; font-size: 14px; color: var(--accent);
+  opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s;
+}
+@media (hover: hover) {
+  .sky-clock { pointer-events: auto; cursor: default; }
+  .sky-clock:hover .sky-caption { opacity: 1; transform: none; }
+}
+@media (hover: none) { .sky-caption { display: none; } }
+/* Dawn (light) mode: the clock sits on the hills, so it uses one dark ink for contrast */
+:root[data-theme="light"] .sky-time,
+:root[data-theme="light"] .sky-zone,
+:root[data-theme="light"] .sky-coords { color: #2a2540; }
+.sky-row { display: flex; align-items: baseline; gap: 6px; }
+.sky-coords { font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.04em; color: var(--muted); }
+.sky-time { font-family: var(--font-display), serif; font-size: 26px; line-height: 1; color: var(--text); }
+.sky-zone { font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--muted); }
+@media (max-width: 760px) {
+  .sky-clock { right: 14px; bottom: 12px; }
+  .sky-time { font-size: 18px; }
+  .sky-coords { font-size: 9px; }
+  .footer { padding-bottom: 48px; }
+}
+/* keep the footer clear of the sky clock */
+.footer { padding-bottom: 64px; }
