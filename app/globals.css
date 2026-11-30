@@ -59,6 +59,8 @@
 
 html, body { margin: 0; }
 html { background: var(--bg); }
+/* The nav strip is 100vw wide, which on Windows includes the scrollbar; never scroll sideways */
+html, body { overflow-x: clip; }
 
 body {
   background: var(--bg);
